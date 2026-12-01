@@ -289,29 +289,41 @@
     .bar-green { background: linear-gradient(90deg, var(--green), #38a17a); }
     .bar-purple { background: linear-gradient(90deg, var(--purple), #7b42d4); }
 
+    @keyframes floatPoster {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
     .poster-box {
-      background: linear-gradient(145deg, #f3f8fc 0%, #fff4ea 100%);
-      padding: 18px;
+      background: linear-gradient(145deg, #eef6fc 0%, #fff2e6 100%);
+      padding: 20px;
       display: flex;
       justify-content: center;
       align-items: center;
       cursor: zoom-in;
+      overflow: hidden;
     }
 
-    .poster-box img {
+    .poster-box img.poster-float {
       width: 100%;
       max-height: 360px;
       object-fit: contain;
-      border-radius: 12px;
-      background: #fff;
-      box-shadow: 0 14px 28px rgba(22, 34, 42, 0.16), 0 4px 10px rgba(11, 102, 178, 0.08);
-      transform: translateY(-2px);
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 18px 32px rgba(22, 34, 42, 0.18),
+        0 8px 16px rgba(11, 102, 178, 0.12);
+      animation: floatPoster 3.6s ease-in-out infinite;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .card:hover .poster-box img {
-      transform: translateY(-7px) scale(1.015);
-      box-shadow: 0 22px 36px rgba(22, 34, 42, 0.22), 0 8px 16px rgba(242, 107, 29, 0.14);
+    .card:hover .poster-box img.poster-float {
+      animation-play-state: paused;
+      transform: translateY(-10px) scale(1.02);
+      box-shadow:
+        0 26px 42px rgba(22, 34, 42, 0.24),
+        0 12px 22px rgba(242, 107, 29, 0.18);
     }
 
     .card-body { padding: 18px 20px 20px; }
@@ -380,7 +392,6 @@
 
     .panel li strong { color: var(--ink); }
 
-    /* Modal Preview Poster */
     .modal {
       position: fixed;
       inset: 0;
@@ -505,7 +516,7 @@
         <article class="card" data-category="bidan">
           <div class="card-top-bar bar-orange"></div>
           <div class="poster-box" onclick="openModal('image/bidan.jpeg', 'Jadwal Praktik Bidan')">
-            <img src="image/bidan.jpeg" alt="Jadwal Praktik Bidan (Bdn. Yani Siti Sulastri, S.ST., Gr)" />
+            <img class="poster-float" src="image/bidan.jpeg" alt="Jadwal Praktik Bidan (Bdn. Yani Siti Sulastri, S.ST., Gr)" />
           </div>
           <div class="card-body">
             <h3>Praktik Bidan (Bdn. Yani Siti Sulastri, S.ST., Gr)</h3>
@@ -520,7 +531,7 @@
         <article class="card" data-category="umum">
           <div class="card-top-bar bar-blue"></div>
           <div class="poster-box" onclick="openModal('image/dokterumum.jpeg', 'Jadwal Praktik Dokter Umum')">
-            <img src="image/dokterumum.jpeg" alt="Jadwal Praktik Dokter Umum (dr. Lili Cholidah Wahyu, MPH)" />
+            <img class="poster-float" style="animation-delay: 0.4s;" src="image/dokterumum.jpeg" alt="Jadwal Praktik Dokter Umum (dr. Lili Cholidah Wahyu, MPH)" />
           </div>
           <div class="card-body">
             <h3>Dokter Umum (dr. Lili Cholidah Wahyu, MPH)</h3>
@@ -535,7 +546,7 @@
         <article class="card" data-category="gigi">
           <div class="card-top-bar bar-green"></div>
           <div class="poster-box" onclick="openModal('image/doktergigi.jpeg', 'Jadwal Praktik Dokter Gigi')">
-            <img src="image/doktergigi.jpeg" alt="Jadwal Praktik Dokter Gigi (drg. Fieki Izzatul Yazidah)" />
+            <img class="poster-float" style="animation-delay: 0.8s;" src="image/doktergigi.jpeg" alt="Jadwal Praktik Dokter Gigi (drg. Fieki Izzatul Yazidah)" />
           </div>
           <div class="card-body">
             <h3>Dokter Gigi (drg. Fieki Izzatul Yazidah)</h3>
@@ -550,7 +561,7 @@
         <article class="card" data-category="umum gigi">
           <div class="card-top-bar bar-purple"></div>
           <div class="poster-box" onclick="openModal('image/jadwal.jpeg', 'Jadwal Praktik Dokter Senin - Sabtu')">
-            <img src="image/jadwal.jpeg" alt="Jadwal Praktik Dokter Senin sampai Sabtu dan Tersedia Pelayanan" />
+            <img class="poster-float" style="animation-delay: 1.2s;" src="image/jadwal.jpeg" alt="Jadwal Praktik Dokter Senin sampai Sabtu dan Tersedia Pelayanan" />
           </div>
           <div class="card-body">
             <h3>Rekap Jadwal Dokter (Senin – Sabtu)</h3>
@@ -558,22 +569,6 @@
             <div class="card-actions">
               <a href="#layanan" class="btn btn-soft">Lihat Pelayanan</a>
               <button type="button" class="btn btn-soft" onclick="openModal('image/jadwal.jpeg', 'Jadwal Praktik Dokter Senin - Sabtu')">Perbesar Poster</button>
-            </div>
-          </div>
-        </article>
-      </div>
-
-        <article class="card" data-category="umum gigi">
-          <div class="card-top-bar bar-purple"></div>
-          <div class="poster-box" onclick="openModal('images/jadwal.jpeg', 'Jadwal Praktik Dokter Senin - Sabtu')">
-            <img src="images/jadwal.jpeg" alt="Jadwal Praktik Dokter Senin sampai Sabtu dan Tersedia Pelayanan" />
-          </div>
-          <div class="card-body">
-            <h3>Rekap Jadwal Dokter (Senin – Sabtu)</h3>
-            <p class="schedule">dr. Lili, dr. Umdah Mullah, dr. Lien Rohalina Oesadi, dan drg. Fieki Izzatul Yazidah.</p>
-            <div class="card-actions">
-              <a href="#layanan" class="btn btn-soft">Lihat Pelayanan</a>
-              <button type="button" class="btn btn-soft" onclick="openModal('images/jadwal.jpeg', 'Jadwal Praktik Dokter Senin - Sabtu')">Perbesar Poster</button>
             </div>
           </div>
         </article>
