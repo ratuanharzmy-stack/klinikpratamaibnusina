@@ -290,8 +290,8 @@
     .bar-purple { background: linear-gradient(90deg, var(--purple), #7b42d4); }
 
     .poster-box {
-      background: linear-gradient(180deg, #f3f8fc 0%, #fff6ee 100%);
-      padding: 14px;
+      background: linear-gradient(145deg, #f3f8fc 0%, #fff4ea 100%);
+      padding: 18px;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -302,8 +302,16 @@
       width: 100%;
       max-height: 360px;
       object-fit: contain;
-      border-radius: 10px;
+      border-radius: 12px;
       background: #fff;
+      box-shadow: 0 14px 28px rgba(22, 34, 42, 0.16), 0 4px 10px rgba(11, 102, 178, 0.08);
+      transform: translateY(-2px);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card:hover .poster-box img {
+      transform: translateY(-7px) scale(1.015);
+      box-shadow: 0 22px 36px rgba(22, 34, 42, 0.22), 0 8px 16px rgba(242, 107, 29, 0.14);
     }
 
     .card-body { padding: 18px 20px 20px; }
