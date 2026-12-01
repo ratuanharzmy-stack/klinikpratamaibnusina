@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klinik Pratama Ibnu Sina — Jadwal Praktik &amp; Layanan</title>
+  <style>
+    :root {
+      --bg-top: #eef6fc;
+      --bg-bottom: #fdf5ee;
+      --surface: #ffffff;
+      --ink: #16222a;
+      --muted: #526470;
+      --green: #1b6b4f;
+      --green-dark: #124b37;
+      --orange: #f26b1d;
+      --orange-dark: #cf530c;
+      --blue: #0b66b2;
+      --purple: #38166b;
+      --border: #dfe8ef;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(160deg, var(--bg-top) 0%, #f8fbfd 45%, var(--bg-bottom) 100%);
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 3px solid transparent;
+      border-image: linear-gradient(90deg, var(--green), var(--blue), var(--orange), var(--purple)) 1;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--green);
+      text-decoration: none;
+    }
+
+    .brand-cross {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--blue), var(--green));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--orange); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--orange), var(--orange-dark));
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(242, 107, 29, 0.25);
+    }
+
+    .btn-blue {
+      background: linear-gradient(135deg, var(--blue), #084a82);
+    }
+
+    .btn-blue:hover {
+      box-shadow: 0 8px 18px rgba(11, 102, 178, 0.25);
+    }
+
+    .btn-soft {
+      background: #fff;
+      color: var(--purple);
+      border: 1.5px solid var(--purple);
+    }
+
+    .btn-soft:hover {
+      background: #f5effc;
+      box-shadow: none;
+    }
+
+    .hero {
+      padding: 46px 0 32px;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .badge-green { background: #e1f3ec; color: var(--green-dark); }
+    .badge-blue { background: #e0f0fc; color: var(--blue); }
+    .badge-orange { background: #ffece0; color: var(--orange-dark); }
+
+    h1 {
+      font-size: 2.15rem;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    h1 span { color: var(--orange); }
+
+    .hero p {
+      color: var(--muted);
+      margin-bottom: 22px;
+      font-size: 1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 2px solid var(--purple);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 12px 28px rgba(56, 22, 107, 0.08);
+    }
+
+    .hero-card small {
+      display: inline-block;
+      background: var(--purple);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-card h2 {
+      font-size: 1.22rem;
+      color: var(--purple);
+      margin: 10px 0 12px;
+    }
+
+    .hero-card ul {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      font-size: 0.92rem;
+    }
+
+    .hero-card li {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #f9f6ff;
+    }
+
+    section { padding: 34px 0; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      font-size: 1.55rem;
+      margin-bottom: 4px;
+    }
+
+    .section-head p { color: var(--muted); }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 22px rgba(22, 34, 42, 0.05);
+      transition: transform 0.18s ease;
+    }
+
+    .card:hover { transform: translateY(-3px); }
+
+    .card.hidden { display: none; }
+
+    .card-top-bar { height: 6px; width: 100%; }
+    .bar-orange { background: linear-gradient(90deg, var(--orange), #ffb067); }
+    .bar-blue { background: linear-gradient(90deg, var(--blue), #4da3eb); }
+    .bar-green { background: linear-gradient(90deg, var(--green), #38a17a); }
+    .bar-purple { background: linear-gradient(90deg, var(--purple), #7b42d4); }
+
+    .poster-box {
+      background: linear-gradient(180deg, #f3f8fc 0%, #fff6ee 100%);
+      padding: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: zoom-in;
+    }
+
+    .poster-box img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #fff;
+    }
+
+    .card-body { padding: 18px 20px 20px; }
+    .card-body h3 { font-size: 1.1rem; margin-bottom: 6px; }
+    .schedule {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 22px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 8px 22px rgba(22, 34, 42, 0.05);
+    }
+
+    .panel h3 {
+      font-size: 1.12rem;
+      margin-bottom: 14px;
+      color: var(--blue);
+    }
+
+    .service-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .pill {
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: #eef6fc;
+      color: var(--blue);
+      border: 1px solid #cce3f7;
+    }
+
+    .pill:nth-child(even) {
+      background: #fff1e6;
+      color: var(--orange-dark);
+      border-color: #ffd3b5;
+    }
+
+    .panel ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 0.94rem;
+      color: var(--muted);
+    }
+
+    .panel li strong { color: var(--ink); }
+
+    /* Modal Preview Poster */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 30, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-content {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 680px;
+      width: 100%;
+      padding: 16px;
+      position: relative;
+      text-align: center;
+    }
+
+    .modal-content img {
+      max-width: 100%;
+      max-height: 78vh;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      width: 34px;
+      height: 34px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    footer {
+      margin-top: 28px;
+      padding: 24px 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 820px) {
+      .hero, .grid-2, .services-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 1.75rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-cross">+</span>
+        <span>Klinik Pratama IBNU SINA</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#jadwal">Jadwal Praktik</a>
+        <a href="#layanan">Pelayanan &amp; Lokasi</a>
+        <a href="https://wa.me/6282211144305" target="_blank" rel="noopener" class="btn">WhatsApp Klinik</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div>
+        <div class="badges">
+          <span class="badge badge-green">Mitra Kesehatan Keluarga</span>
+          <span class="badge badge-blue">BPJS Kesehatan</span>
+          <span class="badge badge-orange">Senin – Sabtu</span>
+        </div>
+        <h1>Jadwal Praktik Dokter &amp; Bidan <span>Siap Melayani Sepenuh Hati.</span></h1>
+        <p>
+          Cek jadwal praktik dokter umum, dokter gigi, dan bidan di Klinik Pratama Ibnu Sina.
+          Pendaftaran pasien dapat dilakukan melalui aplikasi Mobile JKN.
+        </p>
+        <div class="hero-actions">
+          <a href="#jadwal" class="btn">Lihat Jadwal Praktik</a>
+          <a href="#layanan" class="btn btn-blue">Pelayanan &amp; Alamat</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <small>PENDAFTARAN &amp; KONTAK</small>
+        <h2>Mobile JKN &amp; Kanal Resmi</h2>
+        <ul>
+          <li><strong>Pendaftaran:</strong> Aplikasi Mobile JKN</li>
+          <li><strong>Telepon / WA:</strong> +62 822-1114-4305</li>
+          <li><strong>Instagram:</strong> @klinikibnusinabdg</li>
+          <li><strong>TikTok:</strong> @klinikpratamaibnusinabdg</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="jadwal" class="container">
+      <div class="section-head">
+        <div>
+          <h2>Jadwal Praktik &amp; Poster Resmi</h2>
+          <p>Klik poster untuk memperbesar, atau pilih kategori jadwal di bawah.</p>
+        </div>
+        <div class="filter-bar" role="group" aria-label="Filter jadwal">
+          <button type="button" class="filter-btn active" data-filter="all">Semua</button>
+          <button type="button" class="filter-btn" data-filter="bidan">Bidan</button>
+          <button type="button" class="filter-btn" data-filter="umum">Dokter Umum</button>
+          <button type="button" class="filter-btn" data-filter="gigi">Dokter Gigi</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <article class="card" data-category="bidan">
+          <div class="card-top-bar bar-orange"></div>
+          <div class="poster-box" onclick="openModal('images/jadwal-bidan.jpg', 'Jadwal Praktik Bidan')">
+            <img src="images/jadwal-bidan.jpg" alt="Jadwal Praktik Bidan - Bdn. Yani Siti Sulastri, S.ST., Gr" />
+          </div>
+          <div class="card-body">
+            <h3>Praktik Bidan — Bdn. Yani Siti Sulastri, S.ST., Gr</h3>
+            <p class="schedule">Setiap hari: 08.00 – 16.00 WIB • Minggu: Libur</p>
+            <div class="card-actions">
+              <a href="https://wa.me/6282211144305" target="_blank" rel="noopener" class="btn btn-soft">Tanya Jadwal</a>
+              <button type="button" class="btn btn-soft" onclick="openModal('images/jadwal-bidan.jpg', 'Jadwal Praktik Bidan')">Perbesar Poster</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="umum">
+          <div class="card-top-bar bar-blue"></div>
+          <div class="poster-box" onclick="openModal('images/jadwal-umum.jpg', 'Jadwal Praktik Dokter Umum')">
+            <img src="images/jadwal-umum.jpg" alt="Jadwal Praktik Dokter Umum - dr. Lili Cholidah Wahyu, MPH" />
+          </div>
+          <div class="card-body">
+            <h3>Dokter Umum — dr. Lili Cholidah Wahyu, MPH</h3>
+            <p class="schedule">Rabu &amp; Jum'at: 08.00 – 16.00 WIB • Minggu: Libur</p>
+            <div class="card-actions">
+              <a href="https://wa.me/6282211144305" target="_blank" rel="noopener" class="btn btn-soft">Tanya Jadwal</a>
+              <button type="button" class="btn btn-soft" onclick="openModal('images/jadwal-umum.jpg', 'Jadwal Praktik Dokter Umum')">Perbesar Poster</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="gigi">
+          <div class="card-top-bar bar-green"></div>
+          <div class="poster-box" onclick="openModal('images/jadwal-gigi.jpg', 'Jadwal Praktik Dokter Gigi')">
+            <img src="images/jadwal-gigi.jpg" alt="Jadwal Praktik Dokter Gigi - drg. Fieki Izzatul Yazidah" />
+          </div>
+          <div class="card-body">
+            <h3>Dokter Gigi — drg. Fieki Izzatul Yazidah</h3>
+            <p class="schedule">Senin &amp; Kamis: 09.00 – 11.00 WIB • Rabu &amp; Jum'at: 15.00 – 17.00 WIB • Minggu: Libur</p>
+            <div class="card-actions">
+              <a href="https://wa.me/6282211144305" target="_blank" rel="noopener" class="btn btn-soft">Tanya Jadwal</a>
+              <button type="button" class="btn btn-soft" onclick="openModal('images/jadwal-gigi.jpg', 'Jadwal Praktik Dokter Gigi')">Perbesar Poster</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-category="umum gigi">
+          <div class="card-top-bar bar-purple"></div>
+          <div class="poster-box" onclick="openModal('images/jadwal-lengkap.jpg', 'Jadwal Praktik Dokter Senin - Sabtu')">
+            <img src="images/jadwal-lengkap.jpg" alt="Jadwal Praktik Dokter Senin sampai Sabtu dan Tersedia Pelayanan" />
+          </div>
+          <div class="card-body">
+            <h3>Rekap Jadwal Dokter (Senin – Sabtu)</h3>
+            <p class="schedule">dr. Lili, dr. Umdah Mullah, dr. Lien Rohalina Oesadi, dan drg. Fieki Izzatul Yazidah.</p>
+            <div class="card-actions">
+              <a href="#layanan" class="btn btn-soft">Lihat Pelayanan</a>
+              <button type="button" class="btn btn-soft" onclick="openModal('images/jadwal-lengkap.jpg', 'Jadwal Praktik Dokter Senin - Sabtu')">Perbesar Poster</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="layanan" class="container">
+      <div class="section-head">
+        <div>
+          <h2>Tersedia Pelayanan &amp; Lokasi Klinik</h2>
+          <p>Melayani pasien BPJS Kesehatan di kawasan Rancasari, Kota Bandung.</p>
+        </div>
+      </div>
+
+      <div class="services-grid">
+        <div class="panel">
+          <h3>Daftar Pelayanan</h3>
+          <div class="service-pills">
+            <span class="pill">Poli Umum</span>
+            <span class="pill">Poli Gigi</span>
+            <span class="pill">Kesehatan Ibu dan Anak</span>
+            <span class="pill">Perawatan Luka</span>
+            <span class="pill">Khitan</span>
+            <span class="pill">Home Care</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Alamat &amp; Informasi</h3>
+          <ul>
+            <li><strong>Alamat:</strong> Jl. Cipamokolan, Kebon Jeruk II No. 9, Derwati, Rancasari, Kota Bandung</li>
+            <li><strong>Pendaftaran:</strong> Aplikasi Mobile JKN</li>
+            <li><strong>BPJS Kesehatan:</strong> Melayani Pasien BPJS Kesehatan</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="posterModal" onclick="closeModal(event)">
+    <div class="modal-content">
+      <button type="button" class="modal-close" aria-label="Tutup" onclick="closeModal(event)">✕</button>
+      <img id="modalImg" src="" alt="" />
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      Klinik Pratama Ibnu Sina • Jl. Cipamokolan, Kebon Jeruk II No. 9, Derwati, Rancasari, Kota Bandung
+    </div>
+  </footer>
+
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card[data-category]');
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        cards.forEach((card) => {
+          const cats = card.dataset.category.split(' ');
+          if (filter === 'all' || cats.includes(filter)) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    const modal = document.getElementById('posterModal');
+    const modalImg = document.getElementById('modalImg');
+
+    function openModal(src, alt) {
+      modalImg.src = src;
+      modalImg.alt = alt;
+      modal.classList.add('open');
+    }
+
+    function closeModal(e) {
+      if (e.target === modal || e.target.classList.contains('modal-close')) {
+        modal.classList.remove('open');
+        modalImg.src = '';
+      }
+    }
+  </script>
+</body>
+</html>
